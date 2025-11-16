@@ -1,0 +1,23 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Permitir upload de imagens até 1GB (Firebase aguenta muito!)
+    match /images/{allPaths=**} {
+      allow read: if true;
+      allow write: if request.resource.size < 1024 * 1024 * 1024; // 1GB
+    }
+    
+    // Permitir upload de vídeos até 1GB (Firebase aguenta muito!)
+    match /videos/{allPaths=**} {
+      allow read: if true;
+      allow write: if request.resource.size < 1024 * 1024 * 1024; // 1GB
+    }
+    
+    // Permitir upload de ícones de categorias
+    match /category-icons/{allPaths=**} {
+      allow read: if true;
+      allow write: if request.resource.size < 10 * 1024 * 1024; // 10MB
+    }
+  }
+}
+

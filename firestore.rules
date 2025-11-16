@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Permitir leitura pública (qualquer um pode ler)
+    // Permitir escrita apenas se autenticado (ou deixar público para começar)
+    match /products/{document=**} {
+      allow read: if true;
+      allow write: if true; // Mudar para 'request.auth != null' em produção
+    }
+    
+    match /categories/{document=**} {
+      allow read: if true;
+      allow write: if true; // Mudar para 'request.auth != null' em produção
+    }
+  }
+}
+
+
